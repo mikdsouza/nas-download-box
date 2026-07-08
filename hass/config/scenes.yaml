@@ -55,6 +55,13 @@
       friendly_name: Lamp
       supported_features: 36
       state: 'on'
+    light.tretakt_on_off_1:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: tretakt-on-off-1
+      supported_features: 0
+      state: 'on'
   icon: mdi:sofa
   metadata: {}
 - id: '1734090485792'

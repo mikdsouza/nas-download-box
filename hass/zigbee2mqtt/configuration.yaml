@@ -25,7 +25,15 @@ devices:
     friendly_name: grillplats-on-off-1
   '0x70c59cfffee75120':
     friendly_name: tretakt-on-off-1
-  '0x10359700008a8f8d':
-    friendly_name: '0x10359700008a8f8d'
+  '0xa4c1384d72c451b5':
+    friendly_name: temp-sensor-1
+  '0xa4c1385d4e91e03a':
+    friendly_name: temp-sensor-2
+  '0xa4c1385163c1d7e0':
+    friendly_name: temp-sensor-3
 version: 5
 permit_join: false
+# Zigbee channel 11 (2405MHz). Wifi was on channel 11 (20MHz, ~2452-2472MHz)
+# but is being moved to a different channel to avoid overlap.
+advanced:
+  channel: 11

@@ -54,8 +54,10 @@ services:
       - TZ=${TZ}
     volumes:
       - ./zigbee2mqtt:/app/data
+      - /dev/serial/by-id:/dev/serial/by-id:ro
     devices:
-      - ${ZIGBEE_DEVICE:-/dev/ttyUSB0}:/dev/ttyUSB0
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      - /dev/ttyUSB1:/dev/ttyUSB1
 
   matter-server:
     container_name: matter-server
@@ -75,7 +77,7 @@ services:
     privileged: true
     environment:
       - TZ=${TZ}
-      - OT_RCP_DEVICE=spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=460800
+      - OT_RCP_DEVICE=spinel+hdlc+uart:///dev/serial/by-id/usb-Zigbee_Dongle_ZBM-MG24_f633ebea3b5ef011af8353401045c30f-if00-port0?uart-baudrate=460800
       - OT_INFRA_IF=${OTBR_BACKBONE_IF:-enp2s0.10}
       - OT_THREAD_IF=wpan0
       - OT_REST_LISTEN_ADDR=0.0.0.0
@@ -86,6 +88,6 @@ services:
       - ${CONFIG_ROOT}/otbr:/data
       - /run/dbus:/run/dbus
       - ${CONFIG_ROOT}/otbr/resolv.conf:/etc/resolv.conf:ro
+      - /dev/serial/by-id:/dev/serial/by-id:ro
     devices:
-      - ${THREAD_DEVICE:-/dev/ttyUSB0}:/dev/ttyUSB0
       - /dev/net/tun:/dev/net/tun

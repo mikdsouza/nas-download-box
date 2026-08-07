@@ -31,9 +31,9 @@ devices:
     friendly_name: temp-sensor-2
   '0xa4c1385163c1d7e0':
     friendly_name: temp-sensor-3
+  '0xa4c1389062fbe63a':
+    friendly_name: 'aliexp-button-1'
 version: 5
-permit_join: false
-# Zigbee channel 11 (2405MHz). Wifi was on channel 11 (20MHz, ~2452-2472MHz)
-# but is being moved to a different channel to avoid overlap.
+permit_join: true
 advanced:
   channel: 11

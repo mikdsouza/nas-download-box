@@ -250,6 +250,7 @@ docker compose up -d --no-deps <service-name>
 - Uses the CH340 USB serial adapter, `adapter: zstack`, configured in `hass/zigbee2mqtt/configuration.yaml`.
 - `ZIGBEE_DEVICE` in `.env` maps the host by-id path to `/dev/ttyUSB0` inside the container.
 - If devices stop responding after a reboot, verify the by-id path still resolves: `ls /dev/serial/by-id/`.
+- To pair a new device (opens join window for 254s): `docker exec mosquitto mosquitto_pub -h localhost -t zigbee2mqtt/bridge/request/permit_join -m '{"value": true, "time": 254}'`
 
 ### OpenThread Border Router (OTBR)
 

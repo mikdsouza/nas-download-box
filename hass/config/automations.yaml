@@ -405,7 +405,7 @@
   description: ''
   triggers:
   - domain: mqtt
-    device_id: d5e8fac2a6480a4b7206a78f4d631ff4
+    device_id: f8b4a1281df3c39a73afbc450ff7c077
     type: action
     subtype: 'on'
     trigger: device
@@ -422,7 +422,7 @@
   description: ''
   triggers:
   - domain: mqtt
-    device_id: d5e8fac2a6480a4b7206a78f4d631ff4
+    device_id: f8b4a1281df3c39a73afbc450ff7c077
     type: action
     subtype: 'off'
     trigger: device
@@ -529,4 +529,52 @@
     target:
       entity_id: light.cozy_living_lights
     data: {}
+  mode: single
+- id: '1786088172375'
+  alias: Turn off downstairs lights with button press
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: c595c2757e2cb070665ee926a1869df5
+    type: action
+    subtype: single
+    metadata: {}
+    trigger: device
+  conditions:
+  - condition: state
+    entity_id: light.cozy_living_lights
+    state:
+    - 'on'
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id:
+      - light.cozy_living_lights
+      - light.kitchen_island
+    data:
+      transition: 0.5
+  mode: single
+- id: '1786088267757'
+  alias: Turn on cozy lights with hallway button press
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: c595c2757e2cb070665ee926a1869df5
+    type: action
+    subtype: single
+    metadata: {}
+    trigger: device
+  conditions:
+  - condition: state
+    entity_id: light.cozy_living_lights
+    state:
+    - 'off'
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.cozy_living_lights
+    data:
+      transition: 0.5
   mode: single

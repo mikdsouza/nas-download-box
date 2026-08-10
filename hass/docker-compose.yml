@@ -71,7 +71,12 @@ services:
 
   otbr:
     container_name: otbr
-    image: openthread/border-router:latest
+    # Pinned: builds from 2026-08-05 onward (sha-86431d2, sha-b0399ae/:latest)
+    # regressed against the MG24 RCP firmware -> otPlatRadioSetMacKey
+    # InvalidArgument crash loop at radio init. sha-ec20ce2 (2026-08-04) is the
+    # newest known-good build. Revert to :latest once the dongle RCP firmware is
+    # updated to match the newer otbr-agent.
+    image: openthread/border-router:sha-ec20ce2
     network_mode: host
     restart: unless-stopped
     privileged: true

@@ -21,4 +21,4 @@
 static/*
 !static/dockerfile
 !static/index.html
-!flichub/*.js
+!flichub/*.js!scripts/

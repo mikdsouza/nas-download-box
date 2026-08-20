@@ -1,5 +1,6 @@
 homeassistant:
   enabled: true
+  experimental_event_entities: true
 mqtt:
   base_topic: zigbee2mqtt
   server: mqtt://mosquitto
@@ -32,7 +33,9 @@ devices:
   '0xa4c1385163c1d7e0':
     friendly_name: temp-sensor-3
   '0xa4c1389062fbe63a':
-    friendly_name: 'aliexp-button-1'
+    friendly_name: aliexp-button-1
+  '0x10359700008a8f8d':
+    friendly_name: 'bilresa-button-1'
 version: 5
 permit_join: true
 advanced:

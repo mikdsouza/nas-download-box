@@ -400,40 +400,6 @@
       entity_id: light.kitchen_island
     data: {}
   mode: single
-- id: '1780124050258'
-  alias: Turn off cozy living with on button
-  description: ''
-  triggers:
-  - domain: mqtt
-    device_id: f8b4a1281df3c39a73afbc450ff7c077
-    type: action
-    subtype: 'on'
-    trigger: device
-  conditions: []
-  actions:
-  - action: light.turn_off
-    metadata: {}
-    target:
-      entity_id: light.cozy_living_lights
-    data: {}
-  mode: single
-- id: '1780124113901'
-  alias: Turn on cozy living with off press
-  description: ''
-  triggers:
-  - domain: mqtt
-    device_id: f8b4a1281df3c39a73afbc450ff7c077
-    type: action
-    subtype: 'off'
-    trigger: device
-  conditions: []
-  actions:
-  - action: light.turn_on
-    metadata: {}
-    target:
-      entity_id: light.cozy_living_lights
-    data: {}
-  mode: single
 - id: '1780269200487'
   alias: Toggle kitchen lights with off press
   description: ''
@@ -464,36 +430,6 @@
   conditions: []
   actions:
   - action: light.toggle
-    metadata: {}
-    target:
-      entity_id: light.cozy_living_lights
-    data: {}
-  mode: single
-- id: '1780915435996'
-  alias: Toggle cozy lights with off press
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - event.bilresa_dual_button_button_1
-  conditions: []
-  actions:
-  - action: light.toggle
-    metadata: {}
-    target:
-      entity_id: light.cozy_living_lights
-    data: {}
-  mode: single
-- id: '1780915478150'
-  alias: Turn on cozy lights with on press
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - event.bilresa_dual_button_button_2
-  conditions: []
-  actions:
-  - action: light.turn_on
     metadata: {}
     target:
       entity_id: light.cozy_living_lights
@@ -577,4 +513,72 @@
       entity_id: light.cozy_living_lights
     data:
       transition: 0.5
+  mode: single
+- id: '1787196835866'
+  alias: Turn off all lights with up press
+  description: ''
+  triggers:
+  - trigger: event.received
+    target:
+      device_id: d5e8fac2a6480a4b7206a78f4d631ff4
+    options:
+      event_type:
+      - 'on'
+  conditions:
+  - condition: light.is_on
+    target:
+      entity_id: light.cozy_living_lights
+    options:
+      behavior: any
+      for: 00:00:00
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id:
+      - light.cozy_living_lights
+      - light.kitchen_island
+    data: {}
+  mode: single
+- id: '1787196890750'
+  alias: Activate cozy scene when lights are off
+  description: ''
+  triggers:
+  - trigger: event.received
+    target:
+      device_id: d5e8fac2a6480a4b7206a78f4d631ff4
+    options:
+      event_type:
+      - 'on'
+  conditions:
+  - condition: light.is_off
+    target:
+      entity_id: light.cozy_living_lights
+    options:
+      behavior: any
+      for: 00:00:00
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.cozy_living
+    data: {}
+  mode: single
+- id: '1787196942746'
+  alias: Turn on cozy scene with bottom press
+  description: ''
+  triggers:
+  - trigger: event.received
+    target:
+      device_id: d5e8fac2a6480a4b7206a78f4d631ff4
+    options:
+      event_type:
+      - 'off'
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.cozy_living
+    data: {}
   mode: single

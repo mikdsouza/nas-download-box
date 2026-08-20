@@ -52,13 +52,6 @@ services:
       - default
       - proxy_net
 
-  mdns-reflector:
-    image: yuxzhu/mdns-reflector:latest
-    container_name: mdns-reflector
-    command: mdns-reflector -fn enp2s0.10 enp2s0.20
-    network_mode: host
-    restart: unless-stopped
-
 networks:
   default:
     driver: bridge

@@ -250,12 +250,13 @@ docker compose up -d --no-deps <service-name>
 - Uses the CH340 USB serial adapter, `adapter: zstack`, configured in `hass/zigbee2mqtt/configuration.yaml`.
 - `ZIGBEE_DEVICE` in `.env` maps the host by-id path to `/dev/ttyUSB0` inside the container.
 - If devices stop responding after a reboot, verify the by-id path still resolves: `ls /dev/serial/by-id/`.
-- To pair a new device (opens join window for 254s): `docker exec mosquitto mosquitto_pub -h localhost -t zigbee2mqtt/bridge/request/permit_join -m '{"value": true, "time": 254}'`
+- To pair a new device, run `./scripts/zigbee-pair.sh [friendly-name] [seconds]`. It opens the join window (254s by default), waits for the device to finish interviewing, renames it if you passed a name, and closes the window on exit.
+- Manual equivalent: `docker exec mosquitto mosquitto_pub -h localhost -t zigbee2mqtt/bridge/request/permit_join -m '{"value": true, "time": 254}'`
 
 ### OpenThread Border Router (OTBR)
 
 - Uses the ZBM-MG24 adapter at 460800 baud (hardcoded in firmware; 115200 fails).
-- `OT_RCP_DEVICE` is hardcoded to `spinel+hdlc+uart:///dev/ttyUSB0` — the in-container path. The host device is controlled only by `THREAD_DEVICE` in `.env` via the `devices:` mapping. Do not change `OT_RCP_DEVICE` to a host by-id path.
+- `OT_RCP_DEVICE` points directly at the host's by-id path (`/dev/serial/by-id/usb-Zigbee_Dongle_ZBM-MG24_...`), with the whole `/dev/serial/by-id` directory bind-mounted read-only into the container. Do not switch this to a `devices:` mapping with `/dev/ttyUSB0` — Docker does not reliably follow by-id symlinks for `devices:` sources, and it will silently bind the wrong physical dongle (confirmed: it mapped to the Zigbee adapter's `ttyUSB0` instead of the Thread adapter's `ttyUSB1`).
 - Thread network state persists in `$CONFIG_ROOT/otbr`. Losing this directory means all Thread devices must be recommissioned.
 - REST API at `http://localhost:8087`, web UI at `http://localhost:8086`.
 
@@ -339,8 +340,10 @@ docker compose up -d --no-deps zigbee2mqtt otbr
 `OT_RCP_DEVICE` contains a host path that doesn't exist inside the container. Confirm `hass/docker-compose.yml` has:
 
 ```yaml
-- OT_RCP_DEVICE=spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=460800
+- OT_RCP_DEVICE=spinel+hdlc+uart:///dev/serial/by-id/usb-Zigbee_Dongle_ZBM-MG24_f633ebea3b5ef011af8353401045c30f-if00-port0?uart-baudrate=460800
 ```
+
+and that `/dev/serial/by-id:/dev/serial/by-id:ro` is present under `volumes:`.
 
 ### Traefik not issuing SSL certificates
 

@@ -677,172 +677,111 @@
 - id: '1778755428888'
   name: Kitchen island eating scene
   entities:
-    light.lamp:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
+    light.color_temperature_light_1_2:
+      min_color_temp_kelvin: 2202
+      max_color_temp_kelvin: 4000
       supported_color_modes:
       - color_temp
-      - hs
-      effect:
       color_mode: color_temp
-      brightness: 173
-      color_temp_kelvin: 2665
+      brightness: 204
+      color_temp_kelvin: 2801
       hs_color:
-      - 28.473
-      - 66.853
+      - 28.185
+      - 62.588
       rgb_color:
       - 255
-      - 165
-      - 85
+      - 170
+      - 95
       xy_color:
-      - 0.529
-      - 0.387
-      friendly_name: Kitchen Island 1
-      supported_features: 36
+      - 0.516
+      - 0.386
+      mode: normal
+      dynamics: none
+      friendly_name: Kitchen 2
+      supported_features: 40
       state: 'on'
-    light.mushroom:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
+    light.color_temperature_light_2:
+      min_color_temp_kelvin: 2202
+      max_color_temp_kelvin: 4000
       supported_color_modes:
       - color_temp
-      - hs
-      effect:
       color_mode: color_temp
-      brightness: 173
-      color_temp_kelvin: 2665
+      brightness: 204
+      color_temp_kelvin: 2801
       hs_color:
-      - 28.473
-      - 66.853
+      - 28.185
+      - 62.588
       rgb_color:
       - 255
-      - 165
-      - 85
+      - 170
+      - 95
       xy_color:
-      - 0.529
-      - 0.387
-      friendly_name: Kitchen Island 2
-      supported_features: 36
+      - 0.516
+      - 0.386
+      mode: normal
+      dynamics: none
+      friendly_name: Kitchen 1
+      supported_features: 40
       state: 'on'
-    light.living_ceiling:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
+    light.color_temperature_light_1:
+      min_color_temp_kelvin: 2202
+      max_color_temp_kelvin: 4000
       supported_color_modes:
       - color_temp
-      - hs
-      effect:
+      friendly_name: Kitchen 3
+      supported_features: 40
       color_mode: color_temp
-      brightness: 173
-      color_temp_kelvin: 2665
+      brightness: 204
+      color_temp_kelvin: 2801
       hs_color:
-      - 28.473
-      - 66.853
+      - 28.185
+      - 62.588
       rgb_color:
       - 255
-      - 165
-      - 85
+      - 170
+      - 95
       xy_color:
-      - 0.529
-      - 0.387
-      friendly_name: Kitchen Island 3
-      supported_features: 36
+      - 0.516
+      - 0.386
+      mode: normal
+      dynamics: none
       state: 'on'
   metadata: {}
   icon: mdi:food-turkey
 - id: '1778819723652'
   name: Kitchen island working scene
   entities:
-    light.lamp:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
+    light.kitchen_kitchen:
+      min_color_temp_kelvin: 2202
+      max_color_temp_kelvin: 4000
       supported_color_modes:
       - color_temp
-      - hs
-      effect:
       color_mode: color_temp
       brightness: 255
-      color_temp_kelvin: 3000
+      color_temp_kelvin: 3401
       hs_color:
-      - 27.825
-      - 56.895
+      - 27.277
+      - 46.969
       rgb_color:
       - 255
-      - 177
-      - 110
+      - 190
+      - 135
       xy_color:
-      - 0.496
-      - 0.383
-      friendly_name: Kitchen Island 1
-      supported_features: 36
-      state: 'on'
-    light.mushroom:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
-      supported_color_modes:
-      - color_temp
-      - hs
-      effect:
-      color_mode: color_temp
-      brightness: 255
-      color_temp_kelvin: 3000
-      hs_color:
-      - 27.825
-      - 56.895
-      rgb_color:
-      - 255
-      - 177
-      - 110
-      xy_color:
-      - 0.496
-      - 0.383
-      friendly_name: Kitchen Island 2
-      supported_features: 36
-      state: 'on'
-    light.living_ceiling:
-      min_color_temp_kelvin: 1500
-      max_color_temp_kelvin: 9000
-      effect_list:
-      - effect_colorloop
-      - effect_pulse
-      - effect_stop
-      supported_color_modes:
-      - color_temp
-      - hs
-      effect:
-      color_mode: color_temp
-      brightness: 255
-      color_temp_kelvin: 3000
-      hs_color:
-      - 27.825
-      - 56.895
-      rgb_color:
-      - 255
-      - 177
-      - 110
-      xy_color:
-      - 0.496
-      - 0.383
-      friendly_name: Kitchen Island 3
-      supported_features: 36
+      - 0.461
+      - 0.376
+      is_hue_group: true
+      hue_scenes: []
+      hue_type: room
+      lights:
+      - Kitchen 3
+      - Kitchen 2
+      entity_id:
+      - light.color_temperature_light_1
+      - light.color_temperature_light_1_2
+      - light.color_temperature_light_2
+      dynamics: false
+      friendly_name: Kitchen
+      supported_features: 40
       state: 'on'
   metadata: {}
   icon: mdi:food-turkey
